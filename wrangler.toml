@@ -13,5 +13,4 @@ database_name = "damaris"
 database_id = "cde7182a-2e4c-4362-a330-406b17107581"
 
 [vars]
-TEAM_DOMAIN = "https://PASTE_TEAM.cloudflareaccess.com"
-POLICY_AUD = "PASTE_AUD_TAG"
+ADMIN_GITHUB = "Marilasaghashvili"
