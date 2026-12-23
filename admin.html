@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Damaris admin</title>
+<style>body{font:15px system-ui;max-width:760px;margin:auto;padding:16px;background:#fff;color:#3d2730}input,select,textarea,button{font:inherit;padding:6px;border:1px solid #e9a9bf;border-radius:6px}button{background:#fdebf1;cursor:pointer}.p{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-bottom:1px solid #fdebf1;align-items:center}img{width:56px;height:56px;object-fit:cover}textarea{width:100%;box-sizing:border-box;height:90px}</style></head><body>
+<h1>Damaris admin</h1>
+<p>Edit, then press Save. Your browser downloads a new data.js. Replace the old data.js with it and upload the site again. Unsaved changes are lost if you close this page.</p>
+<button id="save">Save (download data.js)</button>
+<h2>Page texts</h2><div id="texts"></div>
+<h2>Products</h2><button id="add">Add product</button><div id="list"></div>
+<script src="data.js"></script>
+<script>
+const S=window.SITE,list=document.getElementById("list");
+function el(tag,props,parent){const e=Object.assign(document.createElement(tag),props);parent.append(e);return e}
+for(const [k,label] of [["story","Our story"],["craft","Our craft"],["policy","Shipping, returns and payment"]]){
+const box=el("label",{textContent:label},document.getElementById("texts"));
+el("textarea",{value:S[k],oninput:e=>S[k]=e.target.value},box)}
+function draw(){list.textContent="";S.products.forEach((p,i)=>{
+const row=el("div",{className:"p"},list);
+if(p[5])el("img",{src:p[5],alt:""},row);
+el("input",{value:p[0],placeholder:"Name",oninput:e=>p[0]=e.target.value},row);
+const pick=(n,opts)=>{const s=el("select",{onchange:e=>p[n]=e.target.value},row);opts.forEach(([v,t])=>el("option",{value:v,textContent:t},s));s.value=p[n]};
+pick(1,["Jewelry","Accessories","Clothing","Matching Sets"].map(c=>[c,c]));
+pick(4,[["","No highlight"],["best","Best seller"],["new","New arrival"]]);
+for(const [n,t] of [[2,"Price ₾"],[3,"Old price ₾"]])el("input",{type:"number",min:0,value:p[n]||"",placeholder:t,style:"width:100px",oninput:e=>p[n]=+e.target.value},row);
+el("input",{type:"file",accept:"image/*",onchange:async e=>{const f=e.target.files[0];if(!f)return;
+try{const b=await createImageBitmap(f),r=Math.min(1,700/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=b.width*r;c.height=b.height*r;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);p[5]=c.toDataURL("image/jpeg",.8);draw()}
+catch(err){e.target.setCustomValidity("This photo format can’t be read. Use JPG or PNG.");e.target.reportValidity()}}},row);
+el("button",{textContent:"Delete",onclick:e=>{if(e.target.textContent==="Delete"){e.target.textContent="Tap again to delete";return}S.products.splice(i,1);draw()}},row)})}
+document.getElementById("add").onclick=()=>{S.products.unshift(["","Jewelry",0,0,"new"]);draw()};
+document.getElementById("save").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["window.SITE="+JSON.stringify(S)+";\n"],{type:"text/javascript"}));a.download="data.js";a.click()};
+draw();
+</script></body></html>
