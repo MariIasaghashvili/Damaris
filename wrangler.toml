@@ -1,0 +1,12 @@
+name = "damaris"
+pages_build_output_dir = "site"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "damaris"
+database_id = "PASTE_DATABASE_ID"
+
+[vars]
+TEAM_DOMAIN = "https://PASTE_TEAM.cloudflareaccess.com"
+POLICY_AUD = "PASTE_AUD_TAG"

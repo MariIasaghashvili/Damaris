@@ -1,0 +1,12 @@
+Needs a computer with Node.js. Open a terminal in this folder.
+1. npx wrangler login
+2. npx wrangler d1 create damaris
+   Put the database ID it shows into wrangler.toml (database_id). If it offers to edit the file itself, say no.
+3. npx wrangler pages project create damaris   (production branch: main)
+4. In Cloudflare Zero Trust > Access > Applications, add a self-hosted application for
+   YOUR-PROJECT.pages.dev with paths /admin and /api/admin. Allow only your email.
+   Use your project's real address. Add your own domain's two paths too, when you connect it.
+5. Copy the application's AUD tag and your team name into wrangler.toml.
+6. npx wrangler pages deploy --branch main
+7. Open YOUR-PROJECT.pages.dev/admin/, sign in, and press "Save changes" once on Products.
+   Orders from the shop work only after this first save.
