@@ -57,8 +57,7 @@ footer{background:var(--band);padding:40px 5%;display:flex;flex-wrap:wrap;gap:24
 <section class="story" id="story"><h2>Our story</h2><p>Your story text goes here.</p></section>
 <section id="craft"><h2>Our craft</h2><p>Your text about materials and making goes here.</p></section>
 <section class="story" id="policy"><h2>Shipping, returns and payment</h2><p>Your shipping, returns, store policy and payment method texts go here.</p></section>
-<footer id="contact"><div><h2>Contact</h2><p><a href="https://www.instagram.com/damaris_store_1" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/share/1HE4nKVhrB/" target="_blank" rel="noopener">Facebook</a></p></div>
-<div><h2>Join us</h2><p>Newsletter signup isn’t connected yet.</p></div><p>© 2026 Damaris, Tbilisi, Georgia</p></footer>
+<footer id="contact"><div><h2>Contact</h2><p>Phone: <a href="tel:+995593632495">+995 593 632 495</a><br><a href="https://wa.me/995593632495" target="_blank" rel="noopener">WhatsApp</a><br>Tbilisi, Georgia<br><a href="https://www.instagram.com/damaris_store_1" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/share/1HE4nKVhrB/" target="_blank" rel="noopener">Facebook</a></p></div><p>© 2026 Damaris, Tbilisi, Georgia</p></footer>
 <aside id="damaris-cart" hidden aria-label="Cart">
 <button id="close">Close cart</button>
 <h2 style="margin-top:16px">Your cart</h2>
@@ -94,7 +93,13 @@ document.querySelectorAll("[data-go]").forEach(a=>a.onclick=()=>{cat=a.dataset.g
 $("order").onclick=async()=>{const name=$("cname").value.trim(),phone=$("cphone").value.trim();
 if(!name||!phone||!cart.length){$("sent").textContent="Add a product, your name and phone.";return}
 $("order").disabled=true;
-try{const r=await fetch("/api/order",{method:"POST",body:JSON.stringify({name,phone,items:cart.map(i=>P[i][0])})});if(!r.ok)throw 0;cart=[];draw();$("sent").textContent="Order sent. Thank you!"}catch(e){$("sent").textContent="Order not sent. Please message us on Instagram."}
+const items=cart.map(i=>P[i][0]),total=cart.reduce((s,i)=>s+P[i][2],0);
+const url="https://wa.me/995593632495?text="+encodeURIComponent(`New order\n${items.join("\n")}\nTotal: ${total} ₾\nName: ${name}\nPhone: ${phone}`);
+let saved=false;
+try{saved=(await fetch("/api/order",{method:"POST",body:JSON.stringify({name,phone,items})})).ok}catch(e){}
+const out=$("sent");out.textContent="One more step: open WhatsApp and press Send. ";
+const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Send order on WhatsApp";a.style.cssText="display:block;margin-top:8px;font-weight:600;text-decoration:underline";out.append(a);
+if(saved){cart=[];draw()}
 $("order").disabled=false};
 shop();draw();
 </script>
