@@ -10,7 +10,7 @@ run_worker_first = true
 [[d1_databases]]
 binding = "DB"
 database_name = "damaris"
-database_id = "PASTE_DATABASE_ID"
+database_id = "cde7182a-2e4c-4362-a330-406b17107581"
 
 [vars]
 TEAM_DOMAIN = "https://PASTE_TEAM.cloudflareaccess.com"
