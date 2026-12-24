@@ -1,48 +1,111 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Damaris admin</title>
-<style>body{font:15px system-ui;margin:0;display:flex;flex-wrap:wrap;background:#fff;color:#3d2730}input,select,textarea,button{font:inherit;padding:6px;border:1px solid #e9a9bf;border-radius:6px}button{background:#fdebf1;cursor:pointer}.p{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-bottom:1px solid #fdebf1;align-items:center}img{width:56px;height:56px;object-fit:cover}textarea{width:100%;box-sizing:border-box;height:90px}nav{flex:1 0 180px;background:#f9d5e0;padding:16px;min-height:60px}nav button{display:block;width:100%;text-align:left;margin:4px 0;border:0;background:none}nav button.on{background:#fff}main{flex:999 1 320px;padding:16px;max-width:900px}[hidden]{display:none}</style></head><body>
-<form id="gate" style="margin:15vh auto;width:min(360px,90%)"><h1>Damaris admin</h1><p><input id="tok" type="password" placeholder="GitHub token" autocomplete="off" required style="width:100%;box-sizing:border-box"></p><button>Sign in</button> <p id="gmsg" role="status"></p></form>
-<div id="app" hidden style="display:none;width:100%;flex-wrap:wrap">
-<nav><h2>Damaris</h2><button data-v="home" class="on">Home</button><button data-v="orders">Orders</button><button data-v="products">Products</button><button data-v="pages">Page texts</button><p><a href="/" target="_blank">View site</a></p><button id="out">Sign out</button></nav>
-<main><p id="msg" role="status"></p>
-<section id="home"><h1>Home</h1><p id="stats"></p></section>
-<section id="orders" hidden><h1>Orders</h1><div id="orderlist"></div></section>
-<section id="products" hidden><h1>Products</h1><button id="add">Add product</button> <button class="save">Save changes</button><div id="list"></div></section>
-<section id="pages" hidden><h1>Page texts</h1><div id="texts"></div><button class="save">Save changes</button></section></main>
-</div>
+<!doctype html>
+<html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Damaris admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,sans-serif;background:#f6f2f4;color:#2d2228}
+input,select,textarea,button,.btn{font:inherit;color:inherit;padding:8px 12px;border:1px solid #e3ccd4;border-radius:8px;background:#fff;text-decoration:none}button,.btn{cursor:pointer;border-radius:99px}.main{background:#a8456a;border-color:#a8456a;color:#fff}
+#app{display:flex;flex-wrap:wrap;min-height:100vh}aside{flex:1 0 200px;background:#2d1f27;color:#fff;padding:16px}aside button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;border-radius:8px;margin:2px 0}aside button.on{background:#a8456a}
+section{flex:999 1 340px;padding:20px;min-width:0}.head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}.head h1{margin:0 auto 0 0;font-size:1.6rem}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px}.card h3{margin:0 0 10px}.cols{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}.cols>div{flex:2 1 340px;min-width:0}.cols>div+div{flex:1 1 220px}
+label{display:block;margin-bottom:10px}label>input:not([type=checkbox]),label>select,label>textarea{display:block;width:100%}textarea{height:110px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #f0e3e8}tr.click{cursor:pointer}td img,.ph{width:52px;height:52px;object-fit:cover;border-radius:8px;background:#fdebf1;display:block}
+.photos{display:flex;flex-wrap:wrap;gap:8px}.photos img{width:96px;height:96px;object-fit:cover;border-radius:8px}.stats{display:flex;flex-wrap:wrap;gap:14px}.stats .card{flex:1 1 180px}.num{font-size:2rem}
+#gate{max-width:360px;margin:15vh auto;padding:16px}#gate input{width:100%;margin-bottom:8px}[hidden]{display:none!important}
+</style></head><body>
+<form id="gate"><h1>Damaris admin</h1><input id="tok" type="password" placeholder="GitHub token" required><button class="main">შესვლა / Sign in</button><p id="gmsg"></p></form>
+<div id="app" hidden><aside></aside><section></section></div>
 <script src="/data.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
-const S=window.SITE,list=document.getElementById("list");
-function el(tag,props,parent){const e=Object.assign(document.createElement(tag),props);parent.append(e);return e}
-for(const [k,label] of [["story","Our story"],["craft","Our craft"],["policy","Shipping, returns and payment"]]){
-const box=el("label",{textContent:label},document.getElementById("texts"));
-el("textarea",{value:S[k],oninput:e=>S[k]=e.target.value},box)}
-function draw(){list.textContent="";S.products.forEach((p,i)=>{
-const row=el("div",{className:"p"},list);
-if(p[5])el("img",{src:p[5],alt:""},row);
-el("input",{value:p[0],placeholder:"Name",oninput:e=>p[0]=e.target.value},row);
-const pick=(n,opts)=>{const s=el("select",{onchange:e=>p[n]=e.target.value},row);opts.forEach(([v,t])=>el("option",{value:v,textContent:t},s));s.value=p[n]};
-pick(1,["Jewelry","Accessories","Clothing","Matching Sets"].map(c=>[c,c]));
-pick(4,[["","No highlight"],["best","Best seller"],["new","New arrival"]]);
-for(const [n,t] of [[2,"Price ₾"],[3,"Old price ₾"]])el("input",{type:"number",min:0,value:p[n]||"",placeholder:t,style:"width:100px",oninput:e=>p[n]=+e.target.value},row);
-el("input",{type:"file",accept:"image/*",onchange:async e=>{const f=e.target.files[0];if(!f)return;
-try{const b=await createImageBitmap(f),r=Math.min(1,700/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=b.width*r;c.height=b.height*r;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);p[5]=c.toDataURL("image/jpeg",.8);draw()}
-catch(err){e.target.setCustomValidity("This photo format can’t be read. Use JPG or PNG.");e.target.reportValidity()}}},row);
-el("button",{textContent:"Delete",onclick:e=>{if(e.target.textContent==="Delete"){e.target.textContent="Tap again to delete";return}S.products.splice(i,1);draw()}},row)})}
-document.getElementById("add").onclick=()=>{S.products.unshift(["","Jewelry",0,0,"new"]);draw()};
-const $=id=>document.getElementById(id),say=t=>$("msg").textContent=t;
+const S=window.SITE,$=s=>document.querySelector(s);
+let lang="ka",token=sessionStorage.getItem("gh")||"",tab="home",edit=null,orders=[],dirty=false,q="",fc="",msg="";
+try{lang=localStorage.getItem("adminLang")||"ka"}catch(e){}
+const T=(ka,en)=>lang==="ka"?ka:en;
+const CATS=()=>[["Jewelry",T("სამკაული","Jewelry")],["Accessories",T("აქსესუარები","Accessories")],["Clothing",T("ტანსაცმელი","Clothing")],["Matching Sets",T("კომპლექტები","Matching Sets")]];
+const STAT=()=>[["New",T("ახალი","New")],["Paid",T("გადახდილი","Paid")],["Sent",T("გაგზავნილი","Sent")],["Done",T("დასრულებული","Done")],["Cancelled",T("გაუქმებული","Cancelled")]];
+function el(tag,props,parent,text){const e=Object.assign(document.createElement(tag),props);if(text!=null)e.textContent=text;if(parent)parent.append(e);return e}
+const card=(p,title)=>{const c=el("div",{className:"card"},p);if(title)el("h3",{},c,title);return c};
+function change(){dirty=true;const m=$("#msg");if(m)m.textContent=T("● შეუნახავი","● Unsaved")}
+window.onbeforeunload=e=>{if(dirty)e.preventDefault()};
+function field(p,label,obj,key,type){const l=el("label",{},p,label);const i=el(type==="area"?"textarea":"input",{},l);if(type&&type!=="area")i.type=type;
+if(type==="checkbox"){i.checked=!!obj[key];l.prepend(i)}else i.value=obj[key]||"";
+i.oninput=()=>{obj[key]=type==="checkbox"?i.checked:type==="number"?+i.value:i.value;change()};return i}
+function select(p,opts,value,on){const s=el("select",{},p);for(const[v,t]of opts)el("option",{value:v},s,t);s.value=value;s.onchange=()=>on(s.value);return s}
+const btn=(p,text,on,cls)=>el("button",{type:"button",onclick:on,className:cls||""},p,text);
 async function api(path,method,body){const r=await fetch("/api/admin/"+path,{method:method||"GET",body:body&&JSON.stringify(body),headers:{"content-type":"application/json",authorization:"Bearer "+token}});if(!r.ok)throw new Error(r.status);return r.json()}
-document.querySelectorAll(".save").forEach(b=>b.onclick=async()=>{say("Saving…");try{Object.assign(S,await api("site","PUT",S));draw();say("Saved. The shop is updated.")}catch(e){say("Not saved. Reload, sign in and try again.")}});
-async function orders(){try{const o=await api("orders"),box=$("orderlist");box.textContent="";
-$("stats").textContent=`${S.products.length} products. ${o.filter(x=>x.status==="New").length} new orders.`;
-if(!o.length)box.textContent="No orders yet.";
-o.forEach(x=>{const row=el("div",{className:"p"},box);el("span",{textContent:`#${x.id} · ${x.at.slice(0,10)} · ${x.name} · ${x.phone} · ${x.items} · ${x.total} ₾`},row);
-const s=el("select",{onchange:async()=>{try{await api("orders","POST",{id:x.id,status:s.value});orders()}catch(e){say("Status not saved.")}}},row);["New","Paid","Sent","Done","Cancelled"].forEach(v=>el("option",{textContent:v},s));s.value=x.status})}catch(e){say("Couldn’t load orders.")}}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(n=>n.classList.toggle("on",n===b));document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==b.dataset.v);if(b.dataset.v!=="products"&&b.dataset.v!=="pages")orders()});
-async function enter(){try{await api("orders")}catch(e){token="";sessionStorage.removeItem("gh");$("gmsg").textContent=e.message==="403"?"This account isn’t allowed.":"Sign-in failed. Check the token.";return}
-sessionStorage.setItem("gh",token);$("gate").hidden=true;$("app").hidden=false;$("app").style.display="flex";orders()}
-$("gate").onsubmit=e=>{e.preventDefault();token=$("tok").value.trim();$("tok").value="";enter()};
-$("out").onclick=()=>{sessionStorage.removeItem("gh");location.reload()};
-let token=sessionStorage.getItem("gh")||"";
+async function save(){
+if(S.products.some(p=>!p[0].trim()||!(p[2]>0))){msg=T("ყველა პროდუქტს სჭირდება სახელი და ფასი","Every product needs a name and price");return render()}
+if(new Set(S.products.map(p=>p[0])).size<S.products.length){msg=T("პროდუქტის სახელები არ უნდა მეორდებოდეს","Product names must be unique");return render()}
+try{$("#msg").textContent="…";const d=await api("site","PUT",S);Object.assign(S,d);edit=null;dirty=false;msg=T("შენახულია ✓","Saved ✓")}catch(e){msg=T("ვერ შეინახა","Not saved")}render()}
+function head(v,title){const h=el("div",{className:"head"},v);el("h1",{},h,title);el("span",{id:"msg"},h,dirty?T("● შეუნახავი","● Unsaved"):msg);msg="";return h}
+function render(){
+const a=$("aside");a.textContent="";el("h2",{},a,"Damaris");
+for(const[k,t]of[["home",T("მთავარი","Home")],["orders",T("შეკვეთები","Orders")],["products",T("პროდუქტები","Products")],["import",T("იმპორტი","Import")],["about",T("ჩვენ შესახებ","About Us")],["terms",T("წესები და პირობები","Terms")]])btn(a,t,()=>go(k),tab===k?"on":"");
+el("hr",{},a);btn(a,T("English","ქართული"),()=>{lang=lang==="ka"?"en":"ka";try{localStorage.setItem("adminLang",lang)}catch(e){}render()});
+btn(a,T("საიტის ნახვა","View site"),()=>open("/"));btn(a,T("გასვლა","Sign out"),()=>{sessionStorage.removeItem("gh");location.reload()});
+const v=$("section");v.textContent="";({home,orders:orderPage,products,import:importPage,about,terms})[tab](v)}
+function go(t){tab=t;edit=null;render();if(t==="home"||t==="orders")api("orders").then(o=>{orders=o;if(tab===t)render()}).catch(()=>{})}
+function home(v){head(v,T("მთავარი","Home"));const g=el("div",{className:"stats"},v);
+for(const[t,n]of[[T("ახალი შეკვეთა","New orders"),orders.filter(o=>o.status==="New").length],[T("გაყიდვები","Sales"),orders.filter(o=>["Paid","Sent","Done"].includes(o.status)).reduce((s,o)=>s+o.total,0)+" ₾"],[T("პროდუქტი","Products"),S.products.length],[T("ფოტოს გარეშე","No photo"),S.products.filter(p=>!p[5]).length]]){const c=card(g);el("div",{},c,t);el("div",{className:"num"},c,n)}}
+function table(v,heads){const t=el("table",{},el("div",{className:"card scroll"},v)),r=el("tr",{},t);for(const h of heads)el("th",{},r,h);return t}
+function orderPage(v){head(v,T("შეკვეთები","Orders"));const t=table(v,["#",T("მომხმარებელი","Customer"),T("ნივთები","Items"),T("ჯამი","Total"),T("სტატუსი","Status")]);
+for(const o of orders){const r=el("tr",{},t);el("td",{},r,o.id+" · "+o.at.slice(0,10));
+let n=o.phone.replace(/\D/g,"");if(n.length===9)n="995"+n;el("a",{href:"https://wa.me/"+n,target:"_blank"},el("td",{},r),o.name+", "+o.phone);
+el("td",{},r,o.items);el("td",{},r,o.total+" ₾");select(el("td",{},r),STAT(),o.status,async s=>{try{await api("orders","POST",{id:o.id,status:s});o.status=s}catch(e){}render()})}}
+function products(v){
+if(edit)return editor(v,edit);
+const h=head(v,T("პროდუქტები","Products")+` (${S.products.length})`);
+btn(h,T("+ ახალი","+ New"),()=>{edit=["","Jewelry",0,0,"new","",{}];S.products.unshift(edit);change();render()});btn(h,T("შენახვა","Save"),save,"main");
+const s=el("input",{type:"search",placeholder:T("ძებნა…","Search…"),value:q},h);select(h,[["",T("ყველა კატეგორია","All categories")],...CATS()],fc,c=>{fc=c;render()});
+const t=table(v,["",T("სახელი","Name"),"SKU",T("კატეგორია","Category"),T("ფასი","Price"),T("მარაგი","Inventory")]);
+function rows(){while(t.rows.length>1)t.deleteRow(1);
+for(const p of S.products){const x=p[6]||{};if(fc&&p[1]!==fc||!(p[0]+" "+(x.ka||"")+" "+(x.sku||"")).toLowerCase().includes(q.toLowerCase()))continue;
+const r=el("tr",{className:"click",onclick:()=>{edit=p;render()}},t),c=el("td",{},r);p[5]?el("img",{src:p[5],alt:""},c):el("span",{className:"ph"},c);
+el("td",{},r,p[0]+(x.hidden?T(" (დამალული)"," (hidden)"):""));el("td",{},r,x.sku||"");el("td",{},r,(CATS().find(k=>k[0]===p[1])||[0,p[1]])[1]);el("td",{},r,p[2]+" ₾");el("td",{},r,x.out?T("ამოიწურა","Out of stock"):T("მარაგშია","In stock"))}}
+s.oninput=()=>{q=s.value;rows()};rows()}
+async function shrink(f){const b=await createImageBitmap(f),r=Math.min(1,700/Math.max(b.width,b.height)),c=el("canvas",{width:b.width*r,height:b.height*r}),g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.8)}
+function editor(v,p){
+const x=p[6]||(p[6]={});
+const h=head(v,p[0]||T("ახალი პროდუქტი","New product"));btn(h,T("← სია","← List"),()=>{edit=null;render()});
+btn(h,T("წაშლა","Delete"),()=>{if(!confirm(T("წავშალო?","Delete?")))return;S.products.splice(S.products.indexOf(p),1);edit=null;change();render()});btn(h,T("შენახვა","Save"),save,"main");
+const cols=el("div",{className:"cols"},v),L=el("div",{},cols),R=el("div",{},cols);
+const pc=card(L,T("ფოტოები","Images")),g=el("div",{className:"photos"},pc),all=[p[5],...(x.photos||[])].filter(Boolean);
+const set=a=>{p[5]=a[0]||"";x.photos=a.slice(1);change();render()};
+all.forEach((u,i)=>{const d=el("div",{},g);el("img",{src:u,alt:""},d);el("br",{},d);if(i)btn(d,"★",()=>set([u,...all.filter((_,j)=>j!==i)]));btn(d,"✕",()=>set(all.filter((_,j)=>j!==i)))});
+el("input",{type:"file",accept:"image/*",multiple:true,onchange:async e=>{try{const a=[...all];for(const f of e.target.files)a.push(await shrink(f));set(a)}catch(err){alert("JPG / PNG")}}},pc);
+const i=card(L,T("ინფორმაცია","Product info"));field(i,T("სახელი (ინგლ.)","Name (English)"),p,0);field(i,T("სახელი (ქართ.)","Name (Georgian)"),x,"ka");field(i,T("აღწერა (ქართ.)","Description (Georgian)"),x,"descKa","area");field(i,T("აღწერა (ინგლ.)","Description (English)"),x,"desc","area");
+const pr=card(L,T("ფასი","Pricing"));field(pr,T("გასაყიდი ფასი ₾","Price ₾"),p,2,"number");field(pr,T("ძველი ფასი ₾ (ფასდაკლებისას)","Old price ₾ (on sale)"),p,3,"number");const cost=field(pr,T("თვითღირებულება ₾ (საჯაროდ ჩანს data.js-ში)","Cost ₾ (publicly readable in data.js)"),x,"cost","number");
+const prof=el("div",{},pr),calc=()=>prof.textContent=T("მოგება: ","Profit: ")+(p[2]-(x.cost||0)).toFixed(2)+" ₾"+(p[2]?` (${Math.round((p[2]-(x.cost||0))/p[2]*100)}%)`:"");pr.addEventListener("input",calc);calc();
+const inv=card(L,T("მარაგი","Inventory"));field(inv,"SKU",x,"sku");field(inv,T("ამოიწურა","Out of stock"),x,"out","checkbox");
+field(card(R,T("ხილვადობა","Visibility")),T("დამალვა საიტიდან","Hide from store"),x,"hidden","checkbox");
+const c=card(R,T("კატეგორია","Category"));select(c,CATS(),p[1],k=>{p[1]=k;change()})}
+const COLS=["name","name_ka","category","price","old_price","sku","stock","description","description_ka","photo_url"];
+function importPage(v){const h=head(v,T("პროდუქტების იმპორტი","Import products"));btn(h,T("შენახვა","Save"),save,"main");
+const c=card(v,T("1. ჩამოტვირთეთ შაბლონი","1. Download a template"));
+for(const type of["xlsx","csv"])btn(c,type.toUpperCase(),()=>{if(!window.XLSX)return alert("XLSX?");const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,XLSX.utils.aoa_to_sheet([COLS,["Sample Ring","ნიმუში ბეჭედი","Jewelry",25,"","R-001","in","Description","აღწერა",""]]),"products");XLSX.writeFile(w,"damaris-products."+type)});
+el("p",{},c,"category: Jewelry, Accessories, Clothing, Matching Sets · stock: in / out · photo_url: https://…");
+const u=card(v,T("2. ატვირთეთ შევსებული ფაილი","2. Upload the filled file")),out=el("p",{},null);
+el("input",{type:"file",accept:".xlsx,.csv",onchange:async e=>{try{const f=e.target.files[0];if(!f)return;
+const w=/\.csv$/i.test(f.name)?XLSX.read(await f.text(),{type:"string",raw:true}):XLSX.read(await f.arrayBuffer());
+out.textContent=importRows(XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{defval:""}))}catch(err){out.textContent=T("ფაილი ვერ წაიკითხა","Couldn’t read the file")}e.target.value=""}},u);u.append(out)}
+function importRows(rows){let add=0,up=0;const bad=[];
+rows.forEach((r,i)=>{const name=String(r.name).trim(),sku=String(r.sku||"").trim();if(name==="Sample Ring")return;
+let p=S.products.find(p=>sku&&p[6]?.sku===sku)||S.products.find(p=>p[0]===name);
+const cat=CATS().map(k=>k[0]).find(k=>k.toLowerCase()===String(r.category).trim().toLowerCase()),price=Number(r.price);
+if(!name||!(price>0)||!cat&&(!p||r.category)){bad.push(i+2);return}
+if(p)up++;else{p=["",cat,0,0,"new","",{}];S.products.push(p);add++}
+const x=p[6]||(p[6]={});p[0]=name;if(cat)p[1]=cat;p[2]=price;
+if(r.old_price!=="")p[3]=Number(r.old_price)||0;
+for(const[col,key]of[["name_ka","ka"],["sku","sku"],["description","desc"],["description_ka","descKa"]])if(String(r[col]||"").trim())x[key]=String(r[col]).trim();
+if(r.stock)x.out=String(r.stock).toLowerCase()==="out";
+if(/^https:\/\//.test(r.photo_url))p[5]=String(r.photo_url)});
+if(add+up)change();
+return T(`დაემატა ${add}, განახლდა ${up}. `,`Added ${add}, updated ${up}. `)+(bad.length?T("გამოტოვებული ხაზები: ","Skipped rows: ")+bad.join(", ")+". ":"")+(add+up?T("დააჭირეთ „შენახვას“.","Press Save."):"")}
+function texts(v,title,list){const h=head(v,title);btn(h,T("შენახვა","Save"),save,"main");for(const[k,t]of list){const c=card(v,t);field(c,"ქართულად",S,k+"_ka","area");field(c,"English",S,k,"area")}}
+function about(v){texts(v,T("ჩვენ შესახებ","About Us"),[["story",T("ჩვენი ისტორია","Our Story")],["craft",T("ჩვენი ხელობა","Our Craft")]]);
+const c=card(v,T("კონტაქტი","Contact Us"));field(c,T("ტელეფონი","Phone"),S,"phone");field(c,T("მისამართი (ქართ.)","Address (Georgian)"),S,"address_ka");field(c,T("მისამართი (ინგლ.)","Address (English)"),S,"address");field(c,"Instagram (https://…)",S,"instagram");field(c,"Facebook (https://…)",S,"facebook")}
+function terms(v){texts(v,T("წესები და პირობები","Terms and conditions"),[["policy",T("ტექსტი","Text")]])}
+async function enter(){try{orders=await api("orders")}catch(e){token="";sessionStorage.removeItem("gh");$("#gmsg").textContent=e.message==="403"?"Not allowed":"Sign-in failed";return}
+sessionStorage.setItem("gh",token);$("#gate").hidden=true;$("#app").hidden=false;render()}
+$("#gate").onsubmit=e=>{e.preventDefault();token=$("#tok").value.trim();$("#tok").value="";enter()};
 if(token)enter();
-draw();
 </script></body></html>
