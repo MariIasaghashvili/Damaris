@@ -21,6 +21,8 @@ export default {
       if (path === "/api/admin/orders" && m === "GET") return list(ctx);
       if (path === "/api/admin/orders" && m === "POST") return update(ctx);
       if (path.startsWith("/api/")) return new Response("Not found", {status: 404});
+      if (/^\/(jewelry|accessories|clothing|matching-sets|about|terms)\/?$/.test(path))
+        return env.ASSETS.fetch(new Request(new URL("/", request.url), request));
       return env.ASSETS.fetch(request);
     };
     const isPrivate = path.startsWith("/api/admin");
