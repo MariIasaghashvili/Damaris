@@ -23,7 +23,7 @@ export default {
       if (path.startsWith("/api/")) return new Response("Not found", {status: 404});
       return env.ASSETS.fetch(request);
     };
-    const isPrivate = path.startsWith("/admin") || path.startsWith("/api/admin");
+    const isPrivate = path.startsWith("/api/admin");
     return isPrivate ? guard({...ctx, next: route}) : route();
   }
 };
