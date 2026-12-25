@@ -13,7 +13,7 @@ showCart=function(){
 cart=cart.filter(base);
 const sum=cart.reduce((s,n)=>s+base(n)[2],0);
 box(`<h2>${T("თქვენი კალათა","Your cart")}</h2>`+(cart.map((n,i)=>`<div class="row"><span>${esc(nm(base(n))+n.slice(base(n)[0].length))}, ${base(n)[2]} ₾</span><button data-a="del" data-n="${i}">✕</button></div>`).join("")||T("კალათა ცარიელია.","Your cart is empty."))+
-`<p>${T("ჯამი","Total")}: ${sum} ₾</p><input id="cname" placeholder="${T("სახელი","Name")}"><input id="cphone" type="tel" placeholder="${T("ტელეფონი","Phone")}"><button class="solid" data-a="order">${T("შეკვეთის გაგზავნა","Send order")}</button><p id="sent"></p>`)};
+`<p>${T("ჯამი","Total")}: ${sum} ₾</p><input id="cname" placeholder="${T("სახელი","Name")}"><input id="cphone" type="tel" placeholder="${T("ტელეფონი","Phone")}"><p><a href="/terms/" target="_blank" style="text-decoration:underline">${T("შეკვეთით ეთანხმებით წესებსა და პირობებს","By ordering you accept the terms and conditions")}</a></p><button class="solid" data-a="order">${T("შეკვეთა გადახდის ვალდებულებით","Order with obligation to pay")}</button><p id="sent"></p>`)};
 order=async function(){
 const name=$("#cname").value.trim(),phone=$("#cphone").value.trim();
 if(!name||!phone||!cart.length){$("#sent").textContent=T("დაამატეთ პროდუქტი, სახელი და ტელეფონი.","Add a product, your name and phone.");return}
