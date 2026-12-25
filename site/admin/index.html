@@ -14,6 +14,7 @@ label{display:block;margin-bottom:10px}label>input:not([type=checkbox]),label>se
 <form id="gate"><h1>Damaris admin</h1><input id="tok" type="password" placeholder="GitHub token" required><button class="main">შესვლა / Sign in</button><p id="gmsg"></p></form>
 <div id="app" hidden><aside></aside><section></section></div>
 <script src="/data.js"></script>
+<script src="/terms.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
 const S=window.SITE,$=s=>document.querySelector(s);
@@ -101,13 +102,12 @@ if(/^https:\/\//.test(r.photo_url))p[5]=String(r.photo_url)});
 if(add+up)change();
 return T(`დაემატა ${add}, განახლდა ${up}. `,`Added ${add}, updated ${up}. `)+(bad.length?T("გამოტოვებული ხაზები: ","Skipped rows: ")+bad.join(", ")+". ":"")+(add+up?T("დააჭირეთ „შენახვას“.","Press Save."):"")}
 function texts(v,title,list){const h=head(v,title);btn(h,T("შენახვა","Save"),save,"main");for(const[k,t]of list){const c=card(v,t);field(c,"ქართულად",S,k+"_ka","area");field(c,"English",S,k,"area")}}
-function about(v){texts(v,T("ჩვენ შესახებ","About Us"),[["story",T("ჩვენი ისტორია","Our Story")],["craft",T("ჩვენი ხელობა","Our Craft")]]);
+function about(v){texts(v,T("ჩვენ შესახებ","About Us"),[["story",T("ჩვენი ისტორია","Our Story")]]);
 const c=card(v,T("კონტაქტი","Contact Us"));field(c,T("ტელეფონი","Phone"),S,"phone");field(c,T("მისამართი (ქართ.)","Address (Georgian)"),S,"address_ka");field(c,T("მისამართი (ინგლ.)","Address (English)"),S,"address");field(c,"Instagram (https://…)",S,"instagram");field(c,"Facebook (https://…)",S,"facebook")}
 function terms(v){texts(v,T("წესები და პირობები","Terms and conditions"),[["policy",T("ტექსტი","Text")]])}
-async function enter(){try{orders=await api("orders")}catch(e){token="";sessionStorage.removeItem("gh");$("#gmsg").textContent=e.message==="403"?"Not allowed":"Sign-in failed";return}
+async function enter(){try{orders=await api("orders");const full=await api("site");if(full){Object.assign(S,full);fillTerms(S)}}catch(e){token="";sessionStorage.removeItem("gh");$("#gmsg").textContent=e.message==="403"?"Not allowed":"Sign-in failed";return}
 sessionStorage.setItem("gh",token);$("#gate").hidden=true;$("#app").hidden=false;render()}
 $("#gate").onsubmit=e=>{e.preventDefault();token=$("#tok").value.trim();$("#tok").value="";enter()};
 if(token)enter();
-</script></body></html>
-<script src="/admin/catalog.js"></script>
-<script src="/shop-extra.js"></script>
+</script>
+<script src="/admin/catalog.js"></script></body></html>
