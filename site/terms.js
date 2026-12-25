@@ -2,17 +2,17 @@
 const TERMS_KA=`შეკვეთის წესები და პირობები
 
 1. გამყიდველი
-ინდივიდუალური მეწარმე [მარი იასაღაშვილი] (Damaris). მისამართი: [ქ. თბილისი, სუხიშვილის ქ. N19]. ტელეფონი: [+995 593 632 495]. ელფოსტა: [damaris.accessories@gmail.com].
+ინდივიდუალური მეწარმე: მარი იასაღაშვილი, (Damaris). მისამართი: ქ. თბილისი, სუხიშვილის ქ. N19. ტელეფონი: +995 593 632 495. ელფოსტა: damaris.accessories@gmail.com.
 ეს პირობები შეესაბამება „მომხმარებლის უფლებების დაცვის შესახებ“ საქართველოს კანონს.
 
 2. შეკვეთა
 შეკვეთისას მიუთითებთ სახელს, ტელეფონს და არჩეულ პროდუქციას. შეკვეთის გაგზავნა წარმოშობს გადახდის ვალდებულებას. შეკვეთას ვადასტურებთ წერილობით (მაგ. WhatsApp-ით), მიწოდებამდე, პროდუქციის, ფასის, მიწოდებისა და დაბრუნების პირობების მითითებით. თუ პროდუქტი აღარ არის მარაგში, დაუყოვნებლივ შეგატყობინებთ და გადახდილ თანხას დაგიბრუნებთ.
 
 3. ფასი და გადახდა
-ფასები მითითებულია ლარში და მოიცავს კანონით გათვალისწინებულ გადასახადებს. მიწოდების საფასური: [ქ. თბილისში 6 ლარი, თბილისის შემოგარენში 6 ან 8 ლარი, რეგიონებში - 10 ლარი]. გადახდის საშუალებები: [შეავსეთ]. დამატებით თანხას თქვენი მკაფიო თანხმობის გარეშე არ მოგთხოვთ.
+ფასები მითითებულია ლარში და მოიცავს კანონით გათვალისწინებულ გადასახადებს. მიწოდების საფასური: ქ. თბილისში 6 ლარი, თბილისის შემოგარენში 6 ან 8 ლარი, რეგიონებში - 10 ლარი. გადახდის საშუალებები: [შეავსეთ]. დამატებით თანხას თქვენი მკაფიო თანხმობის გარეშე არ მოგთხოვთ.
 
 4. მიწოდება
-მიწოდების არეალი და ვადა: [ქ. თბილისი - შეკვეთს გაფორმებიდან მე-2 დღეს, თბილისის შემოგარენი - შეკვეთის გაფორმებიდან 2 ან 3 დღეში, რეგიონებში - შეკვეთის გაფორმებიდან 3-5 სამუშაო დღეში]. თუ სხვა ვადა არ არის შეთანხმებული, პროდუქციას მოგაწვდით არაუგვიანეს 30 კალენდარული დღისა. პროდუქციის შემთხვევით დაზიანების ან დაკარგვის რისკი თქვენზე გადმოდის მისი ჩაბარების მომენტიდან.
+მიწოდების არეალი და ვადა: ქ. თბილისი - შეკვეთს გაფორმებიდან მე-2 დღეს, თბილისის შემოგარენი - შეკვეთის გაფორმებიდან 2 ან 3 დღეში, რეგიონებში - შეკვეთის გაფორმებიდან 3-5 სამუშაო დღეში. თუ სხვა ვადა არ არის შეთანხმებული, პროდუქციას მოგაწვდით არაუგვიანეს 30 კალენდარული დღისა. პროდუქციის შემთხვევით დაზიანების ან დაკარგვის რისკი თქვენზე გადმოდის მისი ჩაბარების მომენტიდან.
 
 5. ხელშეკრულებაზე უარი (14 დღე)
 პროდუქციის მიღებიდან 14 კალენდარული დღის განმავლობაში შეგიძლიათ უარი თქვათ შეძენაზე მიზეზის მითითების გარეშე. ამისთვის ამ ვადაში გამოგვიგზავნეთ წერილობითი შეტყობინება. პროდუქცია დაგვიბრუნეთ შეტყობინებიდან არაუგვიანეს 7 კალენდარული დღისა. დაბრუნების პირდაპირ ხარჯს ფარავთ თქვენ. თანხას, მათ შორის სტანდარტული მიწოდების საფასურს, დაგიბრუნებთ შეტყობინების მიღებიდან 14 კალენდარული დღის განმავლობაში, იმავე საშუალებით. თანხის დაბრუნება შეიძლება შევაჩეროთ პროდუქციის მიღებამდე ან გამოგზავნის დადასტურებამდე. თუ პროდუქციის ღირებულება შემცირდა შემოწმებისთვის საჭიროზე მეტი გამოყენების გამო, შესაძლოა სხვაობა დაგეკისროთ.
@@ -30,7 +30,7 @@ const TERMS_KA=`შეკვეთის წესები და პირო�
 თქვენს სახელს, ტელეფონს და შეკვეთის მონაცემებს ვიყენებთ შეკვეთის შესასრულებლად და კანონით დადგენილი ვალდებულებებისთვის. შეგიძლიათ მოითხოვოთ მათი ნახვა, გასწორება ან წაშლა კანონის ფარგლებში.
 
 დაბრუნების განაცხადის ნიმუში
-ვისაც: Damaris, [ქ. თბილისი, სუხიშვილის ქ. N19 / damaris.accessories@gmail.com]
+ვისაც: Damaris, ქ. თბილისი, სუხიშვილის ქ. N19 / damaris.accessories@gmail.com
 ვაცხადებ, რომ უარს ვამბობ შემდეგი პროდუქციის შეძენაზე: ____
 შეკვეთის თარიღი: ____  მიღების თარიღი: ____
 სახელი და გვარი: ____  მისამართი: ____
@@ -38,17 +38,17 @@ const TERMS_KA=`შეკვეთის წესები და პირო�
 const TERMS_EN=`Order terms and conditions
 
 1. Seller
-Individual entrepreneur [Mari Iasaghashvili] (Damaris). Address: [Tbilisi, 19 Sukhishvili st.]. Phone: +995 593 632 495. Email: [damaris.accessories@gmail.com].
+Individual entrepreneur Mari Iasaghashvili (Damaris). Address: Tbilisi, 19 Sukhishvili st.. Phone: +995 593 632 495. Email: damaris.accessories@gmail.com.
 These terms follow the Law of Georgia on the Protection of Consumer Rights.
 
 2. Orders
 You give your name, phone number and the items you chose. Sending an order creates an obligation to pay. Before delivery, we confirm the order in writing (for example on WhatsApp) with the items, price, delivery and return conditions. If an item is no longer available, we tell you at once and refund anything paid.
 
 3. Price and payment
-Prices are in Georgian lari and include applicable taxes. Delivery fee: [in Tbilisi - 6 Gel, Suburbs of Tbilisi and the nearest communities of Tbilisi - 6 or 8 Gel, Regions of Georgia - 10 Gel ]. Payment methods: [Transactions]. We charge nothing extra without your express consent.
+Prices are in Georgian lari and include applicable taxes. Delivery fee: in Tbilisi - 6 GEL, Suburbs of Tbilisi and the nearest communities of Tbilisi - 6 or 8 GEL, Regions of Georgia - 10 GEL. Payment methods: Transaction. We charge nothing extra without your express consent.
 
 4. Delivery
-Delivery area and time: [Tbilisi - Next-day delivery from placing the order; Suburbs and the nearest places of Tbilisi - 2 or 3 days of delivery; Regions of Georgia - 3-5 days of delivery]. Unless agreed otherwise, we deliver within 30 calendar days at the latest. The risk of accidental loss or damage passes to you when you receive the goods.
+Delivery area and time: Tbilisi - next-day delivery from the time you place the order; suburbs and nearby areas of Tbilisi - 2 or 3 days; regions of Georgia - 3-5 days. Unless agreed otherwise, we deliver within 30 calendar days at the latest. The risk of accidental loss or damage passes to you when you receive the goods.
 
 5. Right of withdrawal (14 days)
 You may withdraw from the purchase without giving a reason within 14 calendar days of receiving the goods. Send us a written notice within that period. Return the goods no later than 7 calendar days after the notice. You pay the direct cost of returning them. We refund your payment, including standard delivery, within 14 calendar days of receiving your notice, by the same payment method. We may hold the refund until we receive the goods or proof that you sent them. If the goods lost value through more handling than needed to check them, you may be liable for the difference.
@@ -66,7 +66,7 @@ Send complaints to the contacts above. You may also apply to the Georgian Compet
 We use your name, phone number and order details to fulfil the order and meet legal duties. You may ask to see, correct or delete them within the limits of the law.
 
 Model withdrawal form
-To: Damaris, [Tbilisi, 19th Sukhishvili st. / damaris.accessories@gmail.com]
+To: Damaris, Tbilisi, 19th Sukhishvili st. / damaris.accessories@gmail.com
 I withdraw from the purchase of the following goods: ____
 Order date: ____  Date received: ____
 Name: ____  Address: ____
