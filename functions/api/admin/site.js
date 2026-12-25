@@ -1,4 +1,7 @@
-import {db} from "../../_db.js";
+import {db,site} from "../../_db.js";
+export async function onRequestGet({env}){
+  return Response.json(await site(env),{headers:{"cache-control":"no-store"}});
+}
 export async function onRequestPut({env,request}){
   const s=await request.json(),d=await db(env);
   if(!Array.isArray(s.products))return new Response("Bad data",{status:400});
