@@ -2,7 +2,7 @@ import {onRequest as guard} from "./functions/api/admin/_middleware.js";
 import {onRequestGet as data} from "./functions/data.js.js";
 import {onRequestPost as order} from "./functions/api/order.js";
 import {onRequestGet as photo} from "./functions/api/photo/[id].js";
-import {onRequestPut as save} from "./functions/api/admin/site.js";
+import {onRequestPut as save, onRequestGet as full} from "./functions/api/admin/site.js";
 import {onRequestGet as list, onRequestPost as update} from "./functions/api/admin/orders.js";
 
 export default {
@@ -17,6 +17,7 @@ export default {
       if (path === "/data.js" && m === "GET") return data(ctx);
       if (path === "/api/order" && m === "POST") return order(ctx);
       if (path.startsWith("/api/photo/") && m === "GET") return photo(ctx);
+      if (path === "/api/admin/site" && m === "GET") return full(ctx);
       if (path === "/api/admin/site" && m === "PUT") return save(ctx);
       if (path === "/api/admin/orders" && m === "GET") return list(ctx);
       if (path === "/api/admin/orders" && m === "POST") return update(ctx);
