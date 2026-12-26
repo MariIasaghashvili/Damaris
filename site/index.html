@@ -1,75 +1,90 @@
 <!doctype html>
 <html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Damaris, jewelry and more</title>
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
 <style>
-*{box-sizing:border-box;margin:0}body{font:16px/1.6 system-ui,sans-serif;background:#fff;color:#3d2730}a{color:inherit;text-decoration:none}
-header,footer{background:#f9d5e0;padding:14px 5%;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:center}
-header .logo{width:100%;text-align:center}.logo img{height:70px}
-button,.btn{font:inherit;color:inherit;cursor:pointer;background:none;border:1px solid #e9a9bf;border-radius:99px;padding:6px 16px}.solid{background:#a8456a;border-color:#a8456a;color:#fff}
-.menu{position:relative}.menu div{display:none;position:absolute;left:0;top:100%;background:#fff;border:1px solid #e9a9bf;border-radius:10px;min-width:190px;z-index:3}.menu:hover div,.menu:focus-within div{display:block}.menu div a{display:block;padding:8px 14px}
-main{min-height:60vh;padding:32px 5%}h1,h2{font-family:Georgia,serif;font-weight:400;margin-bottom:16px;text-align:center}
-.hero{background:#fdebf1;text-align:center;padding:90px 16px;border-radius:24px}.hero h1{font-size:clamp(2rem,6vw,4rem)}
-.tiles,.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px;margin-top:24px}.tiles a{background:#fdebf1;border-radius:16px;padding:60px 10px;text-align:center;font-size:1.3rem}
-.pic{aspect-ratio:3/4;background:#fdebf1;border-radius:12px;overflow:hidden;display:grid;place-items:center;width:100%;border:0;padding:0}.pic img{width:100%;height:100%;object-fit:cover}
-s{opacity:.55;margin-right:6px}.text{max-width:720px;margin:0 auto 48px;white-space:pre-line;text-align:center}.legal{text-align:left}
-dialog{border:1px solid #e9a9bf;border-radius:16px;padding:20px;width:min(440px,94%);margin:auto;color:inherit}dialog input{width:100%;margin:5px 0;padding:8px;font:inherit}
-.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #fdebf1}.thumbs{display:flex;gap:6px;overflow:auto;margin:8px 0}.thumbs img{width:64px;height:64px;object-fit:cover;cursor:pointer;border-radius:8px}
+:root{--rose:#b8446f;--deep:#7a2848;--pink:#f8c8d8;--blush:#fde8ef;--ink:#3b1f2b}
+*{box-sizing:border-box;margin:0}body{font:16px/1.6 system-ui,sans-serif;background:#fff6f9;color:var(--ink)}a{color:inherit;text-decoration:none}h1,h2{font-family:Georgia,serif;font-weight:400}
+button,.btn{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid var(--pink);border-radius:99px;padding:8px 18px}.solid{background:var(--rose);border-color:var(--rose);color:#fff}
+.top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 4%}.top button{background:none;color:#fff;border-color:#ffffff66;padding:4px 14px}.top span{font:italic 14px Georgia,serif;text-align:center}
+header{background:linear-gradient(var(--pink),var(--blush));text-align:center;padding:26px 4% 0}header img{height:84px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;padding:18px 0 14px;letter-spacing:.06em}nav>a,.menu>a{border-bottom:2px solid transparent;padding-bottom:4px}nav>a:hover,nav>a.on,.menu>a:hover{border-color:var(--rose)}
+.menu{position:relative}.menu div{display:none;position:absolute;left:50%;transform:translateX(-50%);top:100%;background:#fff;box-shadow:0 12px 30px #7a284826;border-radius:14px;min-width:200px;padding:6px;z-index:4}.menu:hover div,.menu:focus-within div{display:block}.menu div a{display:block;padding:8px 14px;border-radius:8px}.menu div a:hover{background:var(--blush)}
+main{min-height:60vh;padding:36px 5%;max-width:1200px;margin:auto}h1{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:24px}h2{margin:30px 0 12px;text-align:center}
+.hero{background:radial-gradient(circle at 20% 20%,#fff,var(--blush) 35%,var(--pink));border-radius:200px 200px 24px 24px;text-align:center;padding:110px 20px 80px}.hero h1{font-size:clamp(2.2rem,6vw,4.4rem);max-width:13ch;margin:0 auto 28px;color:var(--deep)}
+.tiles,.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px;margin-top:30px}.tiles a{text-align:center;font:1.4rem Georgia,serif}.tiles div{aspect-ratio:4/5;border-radius:999px 999px 18px 18px;background:var(--pink) center/cover;margin-bottom:10px}
+.card{background:#fff;border-radius:22px;padding:10px 10px 18px;text-align:center;box-shadow:0 8px 24px #b8446f14}.pic{display:grid;place-items:center;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--blush);margin-bottom:10px}.pic img,.gal img{width:100%;height:100%;object-fit:cover}
+s{opacity:.5;margin-right:8px}.price{color:var(--rose);font-weight:600}
+.product{display:flex;flex-wrap:wrap;gap:36px}.product>div{flex:1 1 320px;min-width:0}.gal{aspect-ratio:1;border-radius:24px;overflow:hidden;background:var(--blush)}.thumbs{display:flex;gap:8px;overflow:auto;margin-top:10px}.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:12px;cursor:pointer}
+.product h1{text-align:left;margin-bottom:8px}.tag{display:inline-block;background:var(--pink);border-radius:99px;padding:2px 12px;font-size:.85rem}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}.sw{width:38px;height:38px;padding:0;box-shadow:inset 0 0 0 3px #fff}[aria-pressed=true]{outline:2px solid var(--deep);outline-offset:2px}.pill[aria-pressed=true]{background:var(--deep);color:#fff}
+details{border-top:1px solid var(--pink);padding:12px 0;white-space:pre-line}.text{max-width:720px;margin:0 auto 30px;white-space:pre-line}
+footer{background:var(--pink);padding:28px 5%;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px}
+dialog{border:0;border-radius:22px;padding:22px;width:min(440px,94%);margin:auto;color:inherit;background:#fff6f9}dialog::backdrop{background:#3b1f2b80}dialog input{width:100%;margin:5px 0;padding:10px 14px;border:1px solid var(--pink);border-radius:12px;font:inherit}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--pink)}
 </style></head><body>
-<header></header><main></main><footer></footer>
-<dialog id="box"></dialog>
-<script src="/data.js"></script>
-<script src="/terms.js"></script>
+<div class="top"></div><header></header><main></main><footer></footer><dialog id="box"></dialog>
+<script src="/data.js"></script><script src="/terms.js"></script>
 <script>
 const $=s=>document.querySelector(s),S=window.SITE,P=S.products;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 let lang="ka",cart=[];try{lang=localStorage.getItem("lang")||"ka";cart=JSON.parse(localStorage.getItem("cart2"))||[]}catch(e){}
 const T=(ka,en)=>lang==="ka"?ka:en,F=k=>(lang==="ka"?S[k+"_ka"]:S[k])||"";
-const CATS={jewelry:["Jewelry","სამკაული"],accessories:["Accessories","აქსესუარები"],clothing:["Clothing","ტანსაცმელი"],"matching-sets":["Matching Sets","კომპლექტები"]};
-const x=p=>p[6]||{},nm=p=>lang==="ka"&&x(p).ka||p[0],find=n=>P.find(p=>p[0]===n&&!x(p).hidden);
-const price=p=>(p[3]?`<s>${p[3]} ₾</s>`:"")+p[2]+" ₾";
-const link=u=>/^https:\/\//.test(u||"")?esc(u):"";
+const DEF=[{key:"jewelry",cat:"Jewelry",ka:"სამკაული",en:"Jewelry"},{key:"accessories",cat:"Accessories",ka:"აქსესუარები",en:"Accessories"},{key:"clothing",cat:"Clothing",ka:"ტანსაცმელი",en:"Clothing"},{key:"matching-sets",cat:"Matching Sets",ka:"კომპლექტები",en:"Matching Sets"},{key:"about",ka:"ჩვენ შესახებ",en:"About Us"}];
+const MENU=S.menu?.length?S.menu:DEF,cats=MENU.filter(m=>m.cat),label=m=>esc(T(m.ka,m.en));
+const x=p=>p[6]||{},nm=p=>lang==="ka"&&x(p).ka||p[0],find=n=>P.find(p=>p[0]===n&&!x(p).hidden),base=n=>find(n.split(" | ")[0]);
+const inCat=(p,c)=>(x(p).cats||[p[1]]).includes(c)&&!x(p).hidden;
+const price=p=>`<span class="price">${p[3]?`<s>${+p[3]} ₾</s>`:""}${+p[2]} ₾</span>`;
+const safe=(u,d)=>/^https:\/\//.test(u||"")?esc(u):d;
+const url=p=>"/product/?n="+encodeURIComponent(p[0]);
 const page=location.pathname.replace(/\//g,"");
 function frame(){
 document.documentElement.lang=lang;
-$("header").innerHTML=`<a class="logo" href="/"><img src="/logo.png" alt="Damaris"></a><a href="/">${T("მთავარი","Home")}</a>`+
-Object.entries(CATS).map(([k,v])=>`<a href="/${k}/">${T(v[1],v[0])}</a>`).join("")+
-`<span class="menu"><a href="/about/" tabindex="0">${T("ჩვენ შესახებ","About Us")} ▾</a><div><a href="/about/#story">${T("ჩვენი ისტორია","Our Story")}</a><a href="/about/#contact">${T("კონტაქტი","Contact Us")}</a></div></span>
-<button data-a="lang">${T("English","ქართული")}</button><button data-a="cart">${T("კალათა","Cart")} (${cart.length})</button>`;
-$("footer").innerHTML=`<a href="/terms/">${T("წესები და პირობები","Terms and conditions")}</a><span>© 2026 Damaris</span>`}
+$(".top").innerHTML=`<button data-a="lang">${T("EN","ქარ")}</button><span>${T("დეტალები, რომლებიც ჰარმონიას ქმნის","Details That Create Harmony")}</span><button data-a="cart">🛍 ${T("კალათა","Cart")} (${cart.length})</button>`;
+$("header").innerHTML=`<a href="/"><img src="/logo.png" alt="Damaris"></a><nav><a href="/" class="${page?"":"on"}">${T("მთავარი","Home")}</a>`+MENU.filter(m=>m.show!==false).map(m=>m.key==="about"?`<span class="menu"><a href="/about/">${label(m)} ▾</a><div><a href="/about/#story">${T("ჩვენი ისტორია","Our Story")}</a><a href="/about/#contact">${T("კონტაქტი","Contact Us")}</a></div></span>`:`<a href="/${esc(m.key)}/" class="${page===m.key?"on":""}">${label(m)}</a>`).join("")+"</nav>";
+$("footer").innerHTML=`<a href="/terms/">${T("წესები და პირობები","Terms and conditions")}</a><a href="/about/#contact">${T("კონტაქტი","Contact Us")}</a><span>© 2026 Damaris</span>`}
+const card=p=>`<div class="card"><a href="${url(p)}"><span class="pic">${p[5]?`<img src="${esc(p[5])}" alt="${esc(nm(p))}">`:T("ფოტო","Photo")}</span>${esc(nm(p))}</a><div>${price(p)}</div><a class="btn" href="${url(p)}">${x(p).out?T("ამოიწურა","Out of stock"):T("ნახვა","View")}</a></div>`;
+function product(m){
+const p=find(new URLSearchParams(location.search).get("n"));
+if(!p){m.innerHTML=`<h1>${T("პროდუქტი ვერ მოიძებნა","Product not found")}</h1>`;return}
+const d=x(p),all=[p[5],...(d.photos||[])].filter(Boolean),c=cats.find(c=>inCat(p,c.cat));
+document.title=nm(p)+" · Damaris";
+const opts=(d.options||[]).map((o,i)=>`<p>${esc(o.name)}: <b id="o${i}"></b></p><div class="opts">${o.values.split(";").filter(Boolean).map(v=>{const[a,...b]=v.split(":"),n=esc(b.join(":")||a);return /^#[0-9a-f]{3,8}$/i.test(a)?`<button class="sw" style="background:${a}" title="${n}" aria-label="${n}" aria-pressed="false" data-a="opt" data-g="${i}" data-v="${n}"></button>`:`<button class="pill" aria-pressed="false" data-a="opt" data-g="${i}" data-v="${n}">${n}</button>`}).join("")}</div>`).join("");
+m.innerHTML=`<p>${c?`<a href="/${esc(c.key)}/">← ${label(c)}</a>`:""}</p><div class="product"><div><div class="gal">${all.length?`<img id="big" src="${esc(all[0])}" alt="${esc(nm(p))}">`:""}</div><div class="thumbs">${all.map(u=>`<img data-a="img" src="${esc(u)}" alt="">`).join("")}</div></div>
+<div>${d.ribbon?`<span class="tag">${esc(d.ribbon)}</span>`:""}<h1>${esc(nm(p))}</h1><p>${price(p)}</p><p style="white-space:pre-line;margin:14px 0">${esc(lang==="ka"?d.descKa||d.desc:d.desc)}</p>${d.out?`<p><b>${T("ამოიწურა","Out of stock")}</b></p>`:opts+`<button class="solid" data-a="add" data-n="${esc(p[0])}">${T("კალათაში დამატება","Add to cart")}</button><p id="warn"></p>`}${(d.info||[]).map(i=>`<details><summary>${esc(i.title)}</summary>${esc(i.text)}</details>`).join("")}</div></div>`}
 function view(){
-frame();const m=$("main"),c=CATS[page];
-if(c){const list=P.filter(p=>(x(p).cats||[p[1]]).includes(c[0])&&!x(p).hidden);
-m.innerHTML=`<h1>${T(c[1],c[0])}</h1><div class="grid">`+list.map(p=>`<div><button class="pic" data-a="open" data-n="${esc(p[0])}">${p[5]?`<img src="${esc(p[5])}" alt="${esc(nm(p))}">`:T("ფოტო","Photo")}</button><div>${esc(nm(p))}</div><div>${price(p)}</div>${x(p).out?`<div>${T("ამოიწურა","Out of stock")}</div>`:`<button data-a="add" data-n="${esc(p[0])}">${T("კალათაში","Add to cart")}</button>`}</div>`).join("")+"</div>"}
+frame();const m=$("main"),c=cats.find(c=>c.key===page);
+if(page==="product")product(m);
+else if(c)m.innerHTML=`<h1>${label(c)}</h1><div class="grid">${P.filter(p=>inCat(p,c.cat)).map(card).join("")}</div>`;
 else if(page==="about"){
-m.innerHTML=[["story",T("ჩვენი ისტორია","Our Story")]].map(([k,t])=>`<h2 id="${k}">${t}</h2><p class="text">${esc(F(k))}</p>`).join("")+
-`<h2 id="contact">${T("კონტაქტი","Contact Us")}</h2><p class="text"><a href="tel:${esc(S.phone||"+995593632495")}">${esc(S.phone||"+995 593 632 495")}</a>\n${esc(F("address")||T("თბილისი, საქართველო","Tbilisi, Georgia"))}\n<a href="${link(S.instagram)||"https://www.instagram.com/damaris_store_1"}">Instagram</a> · <a href="${link(S.facebook)||"https://www.facebook.com/share/1HE4nKVhrB/"}">Facebook</a></p>`;
+m.innerHTML=`<h1 id="story">${T("ჩვენი ისტორია","Our Story")}</h1><p class="text">${esc(F("story"))}</p><h2 id="contact">${T("კონტაქტი","Contact Us")}</h2><p class="text" style="text-align:center"><a href="tel:${esc(S.phone||"+995593632495")}">${esc(S.phone||"+995 593 632 495")}</a>\n${esc(F("address")||T("თბილისი, საქართველო","Tbilisi, Georgia"))}\n<a href="${safe(S.instagram,"https://www.instagram.com/damaris_store_1")}">Instagram</a> · <a href="${safe(S.facebook,"https://www.facebook.com/share/1HE4nKVhrB/")}">Facebook</a></p>`;
 const h=location.hash&&document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}
-else if(page==="terms")m.innerHTML=`<h1>${T("წესები და პირობები","Terms and conditions")}</h1><p class="text legal">${esc(F("policy")||T("ტექსტი მალე დაემატება.","The text will be added soon."))}</p>`;
-else m.innerHTML=`<div class="hero"><h1>${T("დეტალები, რომლებიც ჰარმონიას ქმნის","Details That Create Harmony")}</h1></div><div class="tiles">${Object.entries(CATS).map(([k,v])=>`<a href="/${k}/">${T(v[1],v[0])}</a>`).join("")}</div>`}
+else if(page==="terms")m.innerHTML=`<h1>${T("წესები და პირობები","Terms and conditions")}</h1><p class="text">${esc(F("policy"))}</p>`;
+else m.innerHTML=`<div class="hero"><h1>${T("დეტალები, რომლებიც ჰარმონიას ქმნის","Details That Create Harmony")}</h1>${cats.find(c=>c.show!==false)?`<a class="btn solid" href="/${esc(cats.find(c=>c.show!==false).key)}/">${T("ნახეთ კოლექცია","Discover now")}</a>`:""}</div><div class="tiles">${cats.filter(c=>c.show!==false).map(c=>{const p=P.find(p=>inCat(p,c.cat)&&/^(https:\/\/|\/api\/)[^'"()\s]+$/.test(p[5]));return `<a href="/${esc(c.key)}/"><div${p?` style="background-image:url('${esc(p[5])}')"`:""}></div>${label(c)}</a>`}).join("")}</div>`}
 const save=()=>{try{localStorage.setItem("cart2",JSON.stringify(cart))}catch(e){}frame()};
-const box=h=>{$("#box").innerHTML=`<button data-a="close">✕</button>`+h;if(!$("#box").open)$("#box").showModal()};
 function showCart(){
-cart=cart.filter(find);
-const sum=cart.reduce((s,n)=>s+find(n)[2],0);
-box(`<h2>${T("თქვენი კალათა","Your cart")}</h2>`+(cart.map((n,i)=>`<div class="row"><span>${esc(nm(find(n)))}, ${find(n)[2]} ₾</span><button data-a="del" data-n="${i}">✕</button></div>`).join("")||T("კალათა ცარიელია.","Your cart is empty."))+
-`<p>${T("ჯამი","Total")}: ${sum} ₾</p><input id="cname" placeholder="${T("სახელი","Name")}"><input id="cphone" type="tel" placeholder="${T("ტელეფონი","Phone")}"><button class="solid" data-a="order">${T("შეკვეთის გაგზავნა","Send order")}</button><p id="sent"></p>`)}
-async function order(){
+cart=cart.filter(base);const sum=cart.reduce((s,n)=>s+base(n)[2],0);
+$("#box").innerHTML=`<button data-a="close">✕</button><h2>${T("თქვენი კალათა","Your cart")}</h2>`+(cart.length?cart.map((n,i)=>`<div class="row"><span>${esc(nm(base(n))+n.slice(base(n)[0].length))}, ${+base(n)[2]} ₾</span><button data-a="del" data-n="${i}">✕</button></div>`).join("")+`<p><b>${T("ჯამი","Total")}: ${sum} ₾</b></p><div id="form"><input id="cname" placeholder="${T("სახელი","Name")}"><input id="cphone" type="tel" placeholder="${T("ტელეფონი","Phone")}"><p><a href="/terms/" target="_blank"><u>${T("შეკვეთით ეთანხმებით წესებსა და პირობებს","By ordering you accept the terms and conditions")}</u></a></p><button class="solid" data-a="order">${T("შეკვეთა გადახდის ვალდებულებით","Order with obligation to pay")}</button></div><p id="sent"></p>`:`<p>${T("კალათა ცარიელია.","Your cart is empty.")}</p>`);
+if(!$("#box").open)$("#box").showModal()}
+async function order(btn){
 const name=$("#cname").value.trim(),phone=$("#cphone").value.trim();
-if(!name||!phone||!cart.length){$("#sent").textContent=T("დაამატეთ პროდუქტი, სახელი და ტელეფონი.","Add a product, your name and phone.");return}
-const items=[...cart],total=items.reduce((s,n)=>s+find(n)[2],0);
-const url="https://wa.me/995593632495?text="+encodeURIComponent(`${T("ახალი შეკვეთა","New order")}\n${items.join("\n")}\n${T("ჯამი","Total")}: ${total} ₾\n${name}, ${phone}`);
+if(!name||!phone){$("#sent").textContent=T("შეიყვანეთ სახელი და ტელეფონი.","Enter your name and phone.");return}
+btn.disabled=true;
+const items=[...cart],total=items.reduce((s,n)=>s+base(n)[2],0);
+const wa="https://wa.me/995593632495?text="+encodeURIComponent(`${T("ახალი შეკვეთა","New order")}\n${items.join("\n")}\n${T("ჯამი","Total")}: ${total} ₾\n${name}, ${phone}`);
 let ok=false;try{ok=(await fetch("/api/order",{method:"POST",body:JSON.stringify({name,phone,items})})).ok}catch(e){}
-$("#sent").innerHTML=`<a class="btn solid" target="_blank" rel="noopener" href="${url}">${T("გაგზავნეთ WhatsApp-ით","Send on WhatsApp")}</a>`;
+$("#form").remove();
+$("#sent").innerHTML=`<a class="btn solid" target="_blank" rel="noopener" href="${wa}">${T("გაგზავნეთ WhatsApp-ით","Send on WhatsApp")}</a>`;
 if(ok){cart=[];save()}}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const{a,n}=b.dataset;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const{a,n,g,v}=b.dataset;
 if(a==="lang"){lang=lang==="ka"?"en":"ka";try{localStorage.setItem("lang",lang)}catch(e){}view()}
-if(a==="add"){cart.push(n);save();showCart()}
+if(a==="opt"){document.querySelectorAll(`[data-g="${g}"]`).forEach(o=>o.setAttribute("aria-pressed",o===b));$("#o"+g).textContent=v}
+if(a==="add"){const chosen=[...document.querySelectorAll('[data-a=opt][aria-pressed=true]')].map(o=>o.dataset.v);
+if(chosen.length<document.querySelectorAll(".opts").length){$("#warn").textContent=T("აირჩიეთ ფერი ან ზომა.","Choose a colour or size.");return}
+cart.push([n,...chosen].join(" | "));save();showCart()}
 if(a==="cart")showCart();
 if(a==="close")$("#box").close();
 if(a==="del"){cart.splice(+n,1);save();showCart()}
-if(a==="order")order();
-if(a==="img")$("#big").src=b.src;
-if(a==="open"){const p=find(n),all=[p[5],...(x(p).photos||[])].filter(Boolean);
-box(`<h2>${esc(nm(p))}</h2>${all.length?`<img id="big" src="${esc(all[0])}" alt="" style="width:100%;border-radius:12px"><div class="thumbs">${all.map(u=>`<img data-a="img" src="${esc(u)}" alt="">`).join("")}</div>`:""}<p>${price(p)}</p><p style="white-space:pre-line">${esc(lang==="ka"?x(p).descKa||"":x(p).desc||"")}</p>${x(p).out?"":`<button class="solid" data-a="add" data-n="${esc(p[0])}">${T("კალათაში","Add to cart")}</button>`}`)}});
+if(a==="order")order(b);
+if(a==="img")$("#big").src=b.src});
 view();
-</script>
-<script src="/shop-extra.js"></script></body></html>
+</script></body></html>
